@@ -3,9 +3,10 @@ import re
 import os
 
 BASE_URL = "http://127.0.0.1:8000/api/auth"
+import sys
 
-def test_onboarding_flow():
-    print("🚀 Starting Security & Onboarding Flow Test...\n")
+def test_onboarding_flow(role="patient"):
+    print(f"🚀 Starting Security & Onboarding Flow Test [Role: {role}]...\n")
     
     # 1. Registration
     print("--> 1. Registering new patient: Dev Tester")
@@ -16,6 +17,7 @@ def test_onboarding_flow():
         "dob": "1990-01-01",
         "gender": "Other",
         "blood_type": "O+",
+        "role": role,
         "password": "devpassword123"
     }
     headers = {
@@ -64,4 +66,16 @@ def test_onboarding_flow():
         print(f"❌ Login Failed: {login_response.text}")
 
 if __name__ == "__main__":
-    test_onboarding_flow()
+    if len(sys.argv) > 1:
+        role = sys.argv[1].lower()
+    else:
+        print("Available roles: patient, doctor, nurse")
+        role = input("Choose a role [default: patient]: ").strip().lower()
+        if not role:
+            role = "patient"
+    
+    if role not in ["patient", "doctor", "nurse"]:
+        print(f"⚠️ Invalid role: {role}. Defaulting to patient.")
+        role = "patient"
+        
+    test_onboarding_flow(role)

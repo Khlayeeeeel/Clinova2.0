@@ -35,7 +35,7 @@ async def register_patient(
     patient_doc = patient.model_dump()
     patient_doc["_id"] = medical_id  # Use the ID as Mongo _id
     patient_doc["password"] = hashed_pass
-    patient_doc["role"] = "patient"
+    patient_doc["role"] = patient.role or "patient"
     patient_doc["status"] = "active"
     
     try:

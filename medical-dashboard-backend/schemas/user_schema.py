@@ -9,6 +9,7 @@ class PatientCreate(BaseModel):
     dob: str = Field(...) # Normally date, but string is easier for UI initially (YYYY-MM-DD)
     gender: str = Field(...)
     blood_type: Optional[str] = None
+    role: Optional[str] = None
     password: str = Field(..., min_length=6)
 
 class LoginModel(BaseModel):

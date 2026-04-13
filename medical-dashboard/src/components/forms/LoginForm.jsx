@@ -22,7 +22,6 @@ function LoginForm({ onSuccess }) {
         register,
         handleSubmit,
         formState: { errors },
-        setValue,
     } = useForm({
         resolver: zodResolver(loginSchema),
     });
@@ -50,19 +49,6 @@ function LoginForm({ onSuccess }) {
             setLoading(false);
         }
     };
-
-    const quickLogin = (medical_id, password) => {
-        setValue('medical_id', medical_id);
-        setValue('password', password);
-        handleSubmit(onSubmit)();
-    };
-
-    const demoUsers = [
-        { label: 'Patient', medical_id: '20240001', color: 'bg-blue-500' },
-        { label: 'Nurse', medical_id: '10240001', color: 'bg-green-500' },
-        { label: 'Doctor', medical_id: '10240002', color: 'bg-purple-500' },
-        { label: 'Admin', medical_id: '00240001', color: 'bg-red-500' },
-    ];
 
     return (
         <div className="space-y-6">
@@ -103,34 +89,6 @@ function LoginForm({ onSuccess }) {
                     {loading ? 'Signing in...' : 'Sign In'}
                 </Button>
             </form>
-
-            <div>
-                <div className="relative">
-                    <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t border-gray-300" />
-                    </div>
-                    <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-white px-2 text-gray-500">Demo Accounts</span>
-                    </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-2">
-                    {demoUsers.map((user) => (
-                        <Button
-                            key={user.medical_id}
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => quickLogin(user.medical_id, 'password')}
-                            className="justify-start"
-                            disabled={loading}
-                        >
-                            <div className={`w-2 h-2 rounded-full ${user.color} mr-2`} />
-                            {user.label}
-                        </Button>
-                    ))}
-                </div>
-            </div>
         </div>
     );
 }
