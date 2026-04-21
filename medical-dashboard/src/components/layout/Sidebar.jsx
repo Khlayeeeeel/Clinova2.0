@@ -54,7 +54,7 @@ function Sidebar() {
                     <div className="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary-500/30">
                         <Activity className="w-6 h-6" />
                     </div>
-                    <span className="text-xl font-black text-neutral-900 tracking-tight">MediDash</span>
+                    <span className="text-xl font-black text-neutral-900 tracking-tight">Clinova</span>
                 </div>
             </div>
 

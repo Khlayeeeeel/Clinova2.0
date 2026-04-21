@@ -9,7 +9,7 @@ def test_onboarding_flow(role="patient"):
     print(f"🚀 Starting Security & Onboarding Flow Test [Role: {role}]...\n")
     
     # 1. Registration
-    print("--> 1. Registering new patient: Dev Tester")
+    print(f"--> 1. Registering new {role}: Dev Tester")
     payload = {
         "first_name": "Dev",
         "last_name": "Tester",
@@ -69,12 +69,12 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         role = sys.argv[1].lower()
     else:
-        print("Available roles: patient, doctor, nurse")
+        print("Available roles: patient, doctor, nurse, admin")
         role = input("Choose a role [default: patient]: ").strip().lower()
         if not role:
             role = "patient"
     
-    if role not in ["patient", "doctor", "nurse"]:
+    if role not in ["patient", "doctor", "nurse", "admin"]:
         print(f"⚠️ Invalid role: {role}. Defaulting to patient.")
         role = "patient"
         

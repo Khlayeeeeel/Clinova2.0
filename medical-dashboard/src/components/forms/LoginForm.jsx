@@ -85,9 +85,9 @@ function LoginForm({ onSuccess }) {
                     </div>
                 )}
 
-                <Button type="submit" className="w-full" disabled={loading}>
+                <button type="submit" className="uiverse-btn w-full mt-2" disabled={loading}>
                     {loading ? 'Signing in...' : 'Sign In'}
-                </Button>
+                </button>
             </form>
         </div>
     );

@@ -79,7 +79,7 @@ function App() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <BrowserRouter>
+      <BrowserRouter>
       <Routes>
         {/* Public route */}
         <Route
